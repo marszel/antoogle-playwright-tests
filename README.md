@@ -40,7 +40,7 @@ antoogle-playwright-tests/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/marszel/antoogle-playwright-tests.git
    cd antoogle-playwright-tests
    ```
 
