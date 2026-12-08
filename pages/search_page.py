@@ -2,8 +2,6 @@ from playwright.sync_api import Locator, Page
 
 
 class AntoogleSearchPage:
-    URL = "https://antoogle.testoneo.com/"
-
     def __init__(self, page: Page) -> None:
         self.page = page
         self.search_input: Locator = page.get_by_role(
@@ -12,7 +10,7 @@ class AntoogleSearchPage:
         self.search_button: Locator = page.get_by_role("button", name="Search!")
 
     def navigate(self) -> None:
-        self.page.goto(self.URL)
+        self.page.goto("/")
 
     def search_for(self, query: str) -> None:
         self.search_input.fill(query)
