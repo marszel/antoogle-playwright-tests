@@ -64,3 +64,7 @@ antoogle-playwright-tests/
    # Headed mode (with visible browser window)
    pytest --headed
    ```
+   
+## Test Documentation
+- [Test Plan (ISTQB)](docs/TEST_PLAN.md)
+- [Test Cases (ISTQB)](docs/TEST_CASES.md)
