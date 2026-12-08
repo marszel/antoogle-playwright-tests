@@ -19,8 +19,5 @@ class AntoogleSearchPage:
         self.search_input.fill(query)
         self.search_button.click()
 
-    def submit_empty_search(self):
+    def submit_empty_search(self) -> None:
         self.search_button.click()
-
-    def get_result_cell(self, text: str) -> Locator:
-        return self.page.get_by_role("cell", name=text)
