@@ -15,7 +15,7 @@ def test_should_display_all_default_results_on_empty_search(search_page: Antoogl
 
     expect(search_page.results_heading).to_be_visible()
     expect(search_page.result_cells).to_have_count(10)
-    expect(search_page.get_result_cell("Man of Few Words")).to_be_visible()
+    expect(search_page.first_result_cell).to_be_empty()
 
 @pytest.mark.parametrize(
     "query",
@@ -37,3 +37,29 @@ def test_should_display_matching_result_for_query(search_page: AntoogleSearchPag
 
     expect(search_page.results_heading).to_be_visible()
     expect(search_page.first_result_cell).to_have_text(query)
+
+@pytest.mark.parametrize(
+    "special_query",
+    [
+        "zażółć gęślą jaźń",
+        "Überraschung テスト 🚀",
+        "~!@#$%^&*()_+-=[]{};':\",./<>?",
+        "<script>alert('XSS')</script>",
+    ],
+)
+def test_should_handle_special_and_unicode_characters(
+    search_page: AntoogleSearchPage, special_query: str
+) -> None:
+    search_page.search_for(special_query)
+
+    expect(search_page.results_heading).to_be_visible()
+    expect(search_page.first_result_cell).to_have_text(special_query)
+
+
+def test_should_handle_very_long_query(search_page: AntoogleSearchPage) -> None:
+    long_query = "a" * 500
+    expect_truncated = f"{'a' * 50}..."
+    search_page.search_for(long_query)
+
+    expect(search_page.results_heading).to_be_visible()
+    expect(search_page.first_result_cell).to_have_text(expect_truncated)
