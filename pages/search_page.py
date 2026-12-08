@@ -10,6 +10,7 @@ class AntoogleSearchPage:
         self.search_button: Locator = page.get_by_role("button", name="Search!")
         self.results_heading: Locator = page.get_by_text("Results:")
         self.result_cells: Locator = page.get_by_role("cell")
+        self.first_result_cell: Locator = self.result_cells.first
 
     def navigate(self) -> None:
         self.page.goto("/")
