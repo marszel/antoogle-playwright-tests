@@ -16,6 +16,9 @@ antoogle-playwright-tests/
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml      # CI pipeline configuration
+├── docs/
+│   ├── TEST_CASES.md           # ISTQB test case specification
+│   └── TEST_PLAN.md            # ISTQB test plan
 ├── pages/
 │   ├── __init__.py
 │   └── search_page.py          # Page Object for Antoogle Search Page
