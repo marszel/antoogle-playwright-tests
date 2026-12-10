@@ -45,7 +45,7 @@ def test_should_display_matching_result_for_query(search_page: AntoogleSearchPag
         "Überraschung テスト 🚀",
         "~!@#$%^&*()_+-=[]{};':\",./<>?",
         "<script>alert('XSS')</script>",
-    ],
+    ]
 )
 def test_should_handle_special_and_unicode_characters(
     search_page: AntoogleSearchPage, special_query: str
